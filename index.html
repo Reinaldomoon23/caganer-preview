@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOCKUP TEMPORAL — Propuesta 02: Torno de Personalización en Vivo + Galería en Hornacinas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand: #f5f1e8;
+      --arch: #ebe4d6;
+      --arch-active: #e2d8c5;
+      --paper: #fbf9f5;
+      --white: #ffffff;
+      --ink: #1d1a16;
+      --taupe: #6d655b;
+      --line: #ded7c8;
+      --terracotta: #a13722;
+      --terracotta-dark: #7d2817;
+      --walnut: #3a2416;
+      --brass: #e8c76b;
+      --oak: #d5b284;
+      --green: #1d6b44;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--sand);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    /* TEMPORARY SANDBOX BANNER */
+    .sandbox-bar {
+      background: var(--ink);
+      color: var(--sand);
+      padding: 7px 32px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sandbox-pill {
+      background: var(--terracotta);
+      color: var(--white);
+      padding: 2px 8px;
+      font-weight: 600;
+    }
+
+    /* 1. STICKY HEADER */
+    .header {
+      background: rgba(251, 249, 245, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 14px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .seal-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 16px;
+      border-left: 1px solid var(--line);
+      font-size: 0.74rem;
+      color: var(--taupe);
+    }
+
+    .seal-mini img {
+      height: 26px;
+      width: auto;
+    }
+
+    @media (max-width: 860px) {
+      .seal-mini { display: none; }
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      color: var(--taupe);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .btn-bag {
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.15s;
+    }
+
+    .btn-bag:hover {
+      background: var(--terracotta);
+    }
+
+    /* 2. SPLIT-SCREEN ARCHITECTURE (LEFT STICKY TORNO + RIGHT VAULT GALLERY) */
+    .studio-workspace {
+      max-width: 1540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 560px 1fr;
+      align-items: start;
+    }
+
+    @media (max-width: 1140px) {
+      .studio-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* LEFT PANE: STICKY LIVE TORNO & ENGRAVING WORKBENCH */
+    .torno-pane {
+      position: sticky;
+      top: 59px;
+      min-height: calc(100vh - 59px);
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 24px 36px 32px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 1140px) {
+      .torno-pane {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    .torno-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .torno-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .btn-autospin {
+      background: var(--sand);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-autospin.spinning {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+    }
+
+    /* Catalan Vault Stage inside the Torno */
+    .torno-arch-stage {
+      background: linear-gradient(180deg, var(--arch) 0%, var(--sand) 100%);
+      border-radius: 190px 190px 12px 12px;
+      border: 1px solid var(--line);
+      padding: 20px 24px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .stage-degree-pill {
+      position: absolute;
+      top: 14px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--taupe);
+    }
+
+    .torno-fig-box {
+      height: 205px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .torno-fig-box img {
+      max-height: 195px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.08) brightness(1.05);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Dynamic Base Pedestal (Walnut / Oak / Clay) */
+    .pedestal-plaque {
+      margin-top: 4px;
+      padding: 6px 20px;
+      min-width: 250px;
+      text-align: center;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 20px rgba(29, 26, 22, 0.14);
+    }
+
+    .pedestal-plaque.walnut {
+      background: linear-gradient(180deg, #4e3220 0%, var(--walnut) 100%);
+      border-top: 2px solid #6e4a32;
+      border-bottom: 3px solid #24150c;
+      color: var(--brass);
+    }
+
+    .pedestal-plaque.oak {
+      background: linear-gradient(180deg, #e3c498 0%, var(--oak) 100%);
+      border-top: 2px solid #f0d8b4;
+      border-bottom: 3px solid #9c784c;
+      color: #2b1a0e;
+    }
+
+    .pedestal-plaque.none {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px dashed var(--line);
+      color: var(--taupe);
+      box-shadow: none;
+    }
+
+    .plaque-text {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* 360° Scrubber + 4 Angle Thumbnails */
+    .scrubber-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .scrubber-row span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--taupe);
+      white-space: nowrap;
+    }
+
+    .scrubber-slider {
+      flex: 1;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .four-angles-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .angle-thumb {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 5px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s;
+    }
+
+    .angle-thumb.active,
+    .angle-thumb:hover {
+      border-color: var(--terracotta);
+      background: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .angle-thumb img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .angle-thumb span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      color: var(--taupe);
+      text-transform: uppercase;
+    }
+
+    /* Live Customization Controls */
+    .config-controls {
+      display: grid;
+      gap: 10px;
+    }
+
+    .title-price-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+
+    .title-price-bar h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.48rem;
+      font-weight: 500;
+    }
+
+    /* Base Finish Selector */
+    .wood-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .wood-btn {
+      background: var(--sand);
+      border: 1px solid var(--line);
+      padding: 7px 6px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .wood-btn.active {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+    }
+
+    /* Engraving Input + Quick Suggestions */
+    .input-group {
+      display: grid;
+      gap: 5px;
+    }
+
+    .engraving-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--ink);
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .quick-presets {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .quick-chip {
+      background: var(--sand);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      font-size: 0.68rem;
+      color: var(--taupe);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .giftbox-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--sand);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .giftbox-row input {
+      accent-color: var(--terracotta);
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-add-torno {
+      width: 100%;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s;
+    }
+
+    .btn-add-torno:hover {
+      background: var(--ink);
+    }
+
+    /* RIGHT PANE: SCROLLABLE VAULT NICHE GALLERY */
+    .gallery-pane {
+      padding: 32px 44px 80px 44px;
+    }
+
+    @media (max-width: 760px) {
+      .gallery-pane {
+        padding: 24px 20px 60px 20px;
+      }
+    }
+
+    .gallery-header {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .gallery-top-row h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 2.05rem;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .search-and-flip {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .gallery-search {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .gallery-search:focus {
+      border-color: var(--ink);
+    }
+
+    .btn-flip-all {
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 8px 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-flip-all.active,
+    .btn-flip-all:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .recipient-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Choice Cards per `card` guide */
+    label.card.recipient-tab {
+      padding: 7px 15px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--taupe);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    label.card.recipient-tab input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    label.card.recipient-tab:has(> :checked) {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    /* 3-Column Vault Niche Grid */
+    .niche-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 24px;
+    }
+
+    @media (max-width: 1360px) {
+      .niche-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .niche-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Semantic <article class="card"> shaped like a Mediterranean Vault Niche */
+    article.card {
+      container-type: inline-size;
+      display: grid;
+      grid-template-rows: 260px auto auto;
+      gap: 10px;
+      background: linear-gradient(to bottom, var(--arch) 0%, var(--arch) 260px, transparent 260px);
+      border-radius: 130px 130px 0 0;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    article.card.active-in-torno {
+      background: linear-gradient(to bottom, var(--arch-active) 0%, var(--arch-active) 260px, transparent 260px);
+    }
+
+    article.card:has(a.card-link) {
+      position: relative;
+    }
+
+    article.card a.card-link {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    article.card a.card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    article.card:has(a.card-link) :is(a:not(.card-link), button, input) {
+      position: relative;
+      z-index: 1;
+    }
+
+    article.card a.card-link:focus-visible {
+      outline: none;
+    }
+
+    article.card:has(a.card-link:focus-visible) {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 4px;
+    }
+
+    /* 1. Media region: direct <img> child inside the arch */
+    article.card > img {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      padding: 34px 28px 18px 28px;
+      mix-blend-mode: multiply;
+      filter: contrast(1.08) brightness(1.05);
+      transition: transform 0.3s ease;
+    }
+
+    article.card:has(a.card-link:hover) > img {
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    /* 2. Header region */
+    article.card header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    article.card h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    .niche-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 3. Footer region */
+    article.card footer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn-load-torno {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s;
+    }
+
+    .btn-load-torno:hover,
+    .btn-load-torno.selected {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .btn-niche-flip {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--taupe);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-niche-flip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* DOCUMENTARY OBRADOR & STORES BLOCK INSIDE RIGHT COLUMN */
+    .obrador-story-block {
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .obrador-story-block {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .obrador-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .obrador-photos img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 80px 80px 0 0;
+    }
+
+    /* 4. SLIDE-OVER BAG DRAWER (<dialog closedby="any">) */
+    dialog {
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.28s;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      transition-behavior: allow-discrete;
+      border: none;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    dialog.drawer {
+      margin: 0 0 0 auto;
+      width: min(480px, 100vw);
+      height: 100dvh;
+      max-height: 100dvh;
+      border-left: 1px solid var(--line);
+      transform: translateX(100%);
+      padding: 0;
+    }
+
+    :is(dialog[open]):where(:not([data-closing])) {
+      opacity: 1;
+      transform: none;
+
+      @starting-style {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+
+      &::backdrop {
+        background-color: rgb(29 26 22 / 0.42);
+
+        @starting-style {
+          background-color: transparent;
+        }
+      }
+    }
+
+    dialog::backdrop {
+      background-color: rgb(29 26 22 / 0);
+      backdrop-filter: blur(2px);
+      transition-property: background-color, display, overlay;
+      transition-duration: 0.28s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      dialog {
+        transform: none;
+        transition-duration: 0.1s;
+      }
+      @starting-style {
+        dialog[open] {
+          transform: none;
+        }
+      }
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: var(--ink);
+      color: var(--white);
+      padding: 12px 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PALETTE SWITCHER BAR */
+    .palette-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pal-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.08);
+      color: #ffffff;
+      padding: 4px 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .pal-btn:hover, .pal-btn.active {
+      background: #ffffff;
+      color: #171614;
+      border-color: #ffffff;
+    }
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+
+    /* ==========================================================================
+       PALETA 2: ANTRACITA MUSEO & ROJO BARRETINA (Tienda Banys Nous / Galería)
+       ========================================================================== */
+    body[data-theme="barretina"] {
+      --sand: #f2f3f5;
+      --arch: #e5e7ec;
+      --arch-active: #d8dce5;
+      --paper: #ffffff;
+      --ink: #121316;
+      --taupe: #5a5f6b;
+      --line: #d5d8e0;
+      --terracotta: #d91e26;
+      --terracotta-dark: #a81219;
+      --green: #157347;
+    }
+    body[data-theme="barretina"] .torno-pane {
+      background: #141518;
+      color: #f4f5f7;
+      border-right: 1px solid #2a2d34;
+    }
+    body[data-theme="barretina"] .torno-eyebrow {
+      color: #ff474f;
+    }
+    body[data-theme="barretina"] .btn-autospin {
+      background: #22252b;
+      color: #f4f5f7;
+      border-color: #363a45;
+    }
+    body[data-theme="barretina"] .torno-arch-stage {
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eaecf0 100%);
+      border-color: #2e323b;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    body[data-theme="barretina"] .title-price-bar {
+      border-bottom-color: #2a2d34;
+    }
+    body[data-theme="barretina"] .title-price-bar h1 {
+      color: #ffffff;
+    }
+    body[data-theme="barretina"] .wood-btn {
+      background: #1e2026;
+      color: #cfd3dc;
+      border-color: #323640;
+    }
+    body[data-theme="barretina"] .wood-btn.active {
+      background: #d91e26;
+      color: #ffffff;
+      border-color: #d91e26;
+    }
+    body[data-theme="barretina"] .engraving-input {
+      background: #1e2026;
+      color: #ffffff;
+      border-color: #454a57;
+    }
+    body[data-theme="barretina"] .quick-chip {
+      background: #1e2026;
+      color: #b5bac6;
+      border-color: #323640;
+    }
+    body[data-theme="barretina"] .quick-chip:hover {
+      border-color: #ff474f;
+      color: #ffffff;
+    }
+    body[data-theme="barretina"] .giftbox-row {
+      background: #1e2026;
+      color: #e2e5ec;
+      border-color: #323640;
+    }
+    body[data-theme="barretina"] .btn-add-torno {
+      background: #d91e26;
+      color: #ffffff;
+    }
+    body[data-theme="barretina"] .btn-add-torno:hover {
+      background: #ff2a34;
+    }
+    body[data-theme="barretina"] .btn-bag {
+      background: #d91e26;
+    }
+
+    /* ==========================================================================
+       PALETA 3: VERDE CIPRÉS DEL EMPORDÀ & CERÁMICA DE LA BISBAL (Sant Jaume)
+       ========================================================================== */
+    body[data-theme="emporda"] {
+      --sand: #eef2ed;
+      --arch: #dfe7dd;
+      --arch-active: #cedbce;
+      --paper: #f9fbf8;
+      --ink: #13241b;
+      --taupe: #4e6357;
+      --line: #cad5c8;
+      --terracotta: #b84a27;
+      --terracotta-dark: #8f3518;
+      --green: #165c3a;
+    }
+    body[data-theme="emporda"] .sandbox-bar {
+      background: #0e1c14;
+    }
+    body[data-theme="emporda"] .torno-pane {
+      background: #152b20;
+      color: #f2f5f0;
+      border-right: 1px solid #264535;
+    }
+    body[data-theme="emporda"] .torno-eyebrow {
+      color: #e8c76b;
+    }
+    body[data-theme="emporda"] .btn-autospin {
+      background: #1e3b2d;
+      color: #e8c76b;
+      border-color: #315845;
+    }
+    body[data-theme="emporda"] .torno-arch-stage {
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #e5ece3 100%);
+      border-color: #2d5240;
+      box-shadow: 0 20px 45px rgba(9, 20, 14, 0.32);
+    }
+    body[data-theme="emporda"] .title-price-bar {
+      border-bottom-color: #264535;
+    }
+    body[data-theme="emporda"] .title-price-bar h1 {
+      color: #f7f9f5;
+    }
+    body[data-theme="emporda"] .wood-btn {
+      background: #1c372a;
+      color: #cfe0d5;
+      border-color: #2f5442;
+    }
+    body[data-theme="emporda"] .wood-btn.active {
+      background: #e8c76b;
+      color: #13241b;
+      border-color: #e8c76b;
+    }
+    body[data-theme="emporda"] .engraving-input {
+      background: #1c372a;
+      color: #ffffff;
+      border-color: #3d6b54;
+    }
+    body[data-theme="emporda"] .quick-chip {
+      background: #1c372a;
+      color: #b8cfc0;
+      border-color: #2f5442;
+    }
+    body[data-theme="emporda"] .quick-chip:hover {
+      border-color: #e8c76b;
+      color: #e8c76b;
+    }
+    body[data-theme="emporda"] .giftbox-row {
+      background: #1c372a;
+      color: #e5efe8;
+      border-color: #2f5442;
+    }
+    body[data-theme="emporda"] .btn-add-torno {
+      background: #e8c76b;
+      color: #13241b;
+    }
+    body[data-theme="emporda"] .btn-add-torno:hover {
+      background: #f3d783;
+    }
+    body[data-theme="emporda"] .btn-bag {
+      background: #152b20;
+      color: #e8c76b;
+    }
+
+  </style>
+</head>
+<body data-theme="emporda">
+
+  <!-- SANDBOX TOP BAR WITH LIVE PALETTE SWITCHER -->
+  <div class="sandbox-bar">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span class="sandbox-pill">SELECTOR DE PALETA DE COLOR EN VIVO:</span>
+      <div class="palette-switcher" role="group" aria-label="Cambiar paleta de color">
+        <button type="button" class="pal-btn" data-set-theme="sand">
+          <span class="swatch-dot" style="background:#a13722;"></span>
+          <span>01 · Arena & Terracota (Original)</span>
+        </button>
+        <button type="button" class="pal-btn" data-set-theme="barretina">
+          <span class="swatch-dot" style="background:#d91e26;"></span>
+          <span>02 · Antracita Museo & Rojo Barretina</span>
+        </button>
+        <button type="button" class="pal-btn active" data-set-theme="emporda">
+          <span class="swatch-dot" style="background:#165c3a;"></span>
+          <span>03 · Verde Ciprés Empordà & Latón</span>
+        </button>
+      </div>
+    </div>
+    <span>Flechas <strong>← / →</strong> para girar 360°</span>
+  </div>
+
+  <!-- 1. HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand-left">
+        <a href="#" aria-label="Caganer.com">
+          <img src="https://caganer.b-cdn.net/img/logo-1721222733.jpg" alt="Caganer.com" class="brand-logo">
+        </a>
+        <div class="seal-mini">
+          <img src="https://caganer.com/img/cms/logo-artesania.png" alt="Artesania Catalana">
+          <span>Obrador Alós-Pla · Torroella de Montgrí (1992)</span>
+        </div>
+      </div>
+
+      <div class="header-nav">
+        <a href="#hornacinas" class="nav-link">Las Hornacinas (12)</a>
+        <a href="#obrador" class="nav-link">El Obrador & 9 Botigues</a>
+        <button type="button" class="btn-bag" id="openBagBtn">
+          <span>Cesta del Obrador</span>
+          <span class="mono" id="bagCount">(1)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. SPLIT-SCREEN WORKSPACE -->
+  <div class="studio-workspace">
+
+    <!-- LEFT STICKY PANE: THE INTERACTIVE TORNO DE PERSONALIZACIÓN EN VIVO -->
+    <aside class="torno-pane" aria-label="Torno de Personalización en Vivo">
+      <div class="torno-header">
+        <span class="torno-kicker" id="tornoRef">TORNO EN VIVO · MOLDE #0001 (10 CM)</span>
+        <button type="button" class="btn-autospin" id="autoSpinBtn">↻ AUTO-GIRO 360°: OFF</button>
+      </div>
+
+      <!-- Arched Stage with Figurine + Live Base + Scrubber + 4 Angles -->
+      <div class="torno-arch-stage" id="tornoStage">
+        <span class="stage-degree-pill" id="degreePill">VISTA 0° · FRENTE</span>
+
+        <div class="torno-fig-box">
+          <img id="tornoMainImg" src="https://caganer.b-cdn.net/21754-large_default/caganer-abuelo-campesino-catalan-pipa-10.jpg" alt="Payés Catalán con Pipa">
+        </div>
+
+        <!-- Live Changing Wooden Base -->
+        <div class="pedestal-plaque walnut" id="liveBaseBox">
+          <div class="plaque-text" id="livePlaque">“Per a en Joan · Nadal 2026”</div>
+        </div>
+
+        <!-- 360° Slider -->
+        <div class="scrubber-row">
+          <span>0°</span>
+          <input type="range" min="0" max="3" step="1" value="0" class="scrubber-slider" id="angleSlider" aria-label="Girar figura 360 grados">
+          <span>270°</span>
+        </div>
+
+        <!-- 4 Simultaneous Angle Thumbnails -->
+        <div class="four-angles-strip" id="fourAnglesStrip"></div>
+      </div>
+
+      <!-- Customization Controls -->
+      <div class="config-controls">
+        <div class="title-price-bar">
+          <h1 id="tornoTitle">Payés Catalán con Pipa</h1>
+          <span class="mono" style="font-size:1rem; font-weight:600;" id="tornoBasePrice">19,00 €</span>
+        </div>
+
+        <!-- Step 1: Choose Base Material -->
+        <div>
+          <span class="mono" style="font-size:0.66rem; color:var(--taupe); text-transform:uppercase; display:block; margin-bottom:5px;">
+            1. Elige el acabado de la peana:
+          </span>
+          <div class="wood-selector" role="group" aria-label="Acabado de peana">
+            <button type="button" class="wood-btn active" data-wood="walnut" data-cost="4.5">Nogal + Latón (+4,50 €)</button>
+            <button type="button" class="wood-btn" data-wood="oak" data-cost="4.5">Roble Pirograbado (+4,50 €)</button>
+            <button type="button" class="wood-btn" data-wood="none" data-cost="0">Sin Peana (+0 €)</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Live Engraving Text + Instant Presets -->
+        <div class="input-group" id="engravingGroup">
+          <input type="text" id="plaqueInput" class="engraving-input" maxlength="32" value="Per a en Joan · Nadal 2026" placeholder="Escribe aquí el nombre, fecha o dedicatoria...">
+          <div class="quick-presets">
+            <span class="mono" style="font-size:0.62rem; color:var(--taupe);">Ideas:</span>
+            <button type="button" class="quick-chip" data-text="Per a en Joan · Nadal 2026">Nadal 2026</button>
+            <button type="button" class="quick-chip" data-text="El Culé de la Família">El Culé</button>
+            <button type="button" class="quick-chip" data-text="Feliç Jubilació Mestre!">Jubilación</button>
+            <button type="button" class="quick-chip" data-text="Bona Sort a Casa Nova">Casa Nova</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Gift Box & Numbered Certificate -->
+        <label class="giftbox-row">
+          <span>2. Estuche de madera + Certificado Numerado del Obrador</span>
+          <span>
+            <span class="mono" style="color:var(--terracotta); margin-right:6px;">+3,50 €</span>
+            <input type="checkbox" id="chkGiftBox">
+          </span>
+        </label>
+
+        <button type="button" class="btn-add-torno" id="addCustomBtn">
+          <span>Añadir pieza personalizada a la cesta</span>
+          <span class="mono" id="totalConfigPrice">23,50 € →</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE PANE: GALERÍA DE HORNACINAS MEDITERRÁNEAS -->
+    <main class="gallery-pane" id="hornacinas">
+      <div class="gallery-header">
+        <div class="gallery-top-row">
+          <div>
+            <span class="torno-kicker">CATÁLOGO EN HORNACINAS · PASA EL RATÓN O PULSA PARA GIRAR</span>
+            <h2>Selecciona una figura para subirla al torno</h2>
+          </div>
+
+          <div class="search-and-flip">
+            <input type="search" id="gallerySearch" class="gallery-search" placeholder="Buscar personaje (ej. Messi, Rosalía, Trump...)" aria-label="Buscar figura">
+            <button type="button" class="btn-flip-all" id="flipAllBtn">↻ VER TODAS DE ESPALDAS (EL CULO)</button>
+          </div>
+        </div>
+
+        <div class="recipient-bar" role="radiogroup" aria-label="Filtrar por destinatario">
+          <label class="card recipient-tab">
+            <input type="radio" name="rec" value="all" checked>
+            <span>Todas las hornacinas (12)</span>
+          </label>
+          <label class="card recipient-tab">
+            <input type="radio" name="rec" value="Fútbol & Deporte">
+            <span>Para el futbolero / culé (5)</span>
+          </label>
+          <label class="card recipient-tab">
+            <input type="radio" name="rec" value="Música & Cine">
+            <span>Para amantes de música y cine (4)</span>
+          </label>
+          <label class="card recipient-tab">
+            <input type="radio" name="rec" value="Tradición & Crónica">
+            <span>Tradición, Pesebre & Crónica (3)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 3-Column Arched Niche Grid -->
+      <div class="niche-grid" id="nicheGrid"></div>
+
+      <!-- Documentary Obrador & 9 Botigues Section -->
+      <section class="obrador-story-block" id="obrador">
+        <div>
+          <span class="torno-kicker">OBRADOR ALÓS-PLA · TORROELLA DE MONTGRÍ (1992)</span>
+          <h3 class="serif" style="font-size:1.85rem; font-weight:400; line-height:1.15; margin:8px 0 12px 0;">
+            Hecho a mano en barro de La Bisbal y disponible en 9 tiendas propias.
+          </h3>
+          <p style="font-size:0.88rem; color:var(--taupe); line-height:1.6; margin-bottom:16px;">
+            Cada figura se modela artesanalmente en nuestro taller familiar junto a la Fundació Onyar-La Selva. Puedes recibir tu pieza personalizada en 24/48h con garantía total anti-rotura o recogerla sin coste en nuestras tiendas de Barcelona (Banys Nous, Santa Maria del Mar, Portaferrissa), Girona, Torroella, Madrid o Bilbao.
+          </p>
+          <div class="mono" style="font-size:0.74rem; color:var(--green); font-weight:600;">
+            ✓ ENVÍO GRATIS A PARTIR DE 60 € · ✓ 15% DE DESCUENTO AUTOMÁTICO AL AÑADIR 3 PIEZAS
+          </div>
+        </div>
+
+        <div class="obrador-photos">
+          <img src="https://caganer.com/img/cms/Foto%20Mundo%20caganer.jpg" alt="Familia Alós-Pla">
+          <img src="https://caganer.com/img/cms/Botigues%20fondo%20web3.jpg" alt="Tienda Caganer.com en Barcelona">
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- 3. SLIDE-OVER BAG DRAWER (<dialog closedby="any">) -->
+  <dialog id="bagDrawer" class="drawer" closedby="any" aria-labelledby="bagTitle">
+    <div style="height:100%; display:flex; flex-direction:column; justify-content:space-between;">
+      <div style="padding:22px 32px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <span class="torno-kicker">RESUMEN DEL ENCARGO</span>
+          <h2 id="bagTitle" class="serif" style="font-size:1.45rem; font-weight:500;">Tu Cesta del Obrador</h2>
+        </div>
+        <button type="button" class="btn-niche-flip" data-close-dlg="bagDrawer">Cerrar [ESC]</button>
+      </div>
+
+      <div style="padding:20px 32px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px;">
+        <div id="packPromoBox" style="background:var(--sand); border-left:3px solid var(--terracotta); padding:10px 14px; font-size:0.8rem;"></div>
+        <div id="bagList" style="display:grid; gap:12px;"></div>
+
+        <!-- Store Pickup Selector inside Cart -->
+        <div style="margin-top:8px; padding-top:14px; border-top:1px solid var(--line);">
+          <label for="deliverySelect" class="mono" style="font-size:0.68rem; color:var(--taupe); display:block; margin-bottom:6px;">
+            MODALIDAD DE ENTREGA:
+          </label>
+          <select id="deliverySelect" style="width:100%; padding:9px 12px; border:1px solid var(--line); background:var(--white); font-family:inherit; font-size:0.82rem;">
+            <option value="domicilio">Envío a domicilio 24/48h (Embalaje blindado anti-rotura)</option>
+            <option value="bcn-gotic">Recogida Gratis 2h — Tienda Barcelona C/ Banys Nous 4</option>
+            <option value="bcn-born">Recogida Gratis 2h — Tienda Barcelona Santa Maria del Mar 7</option>
+            <option value="girona">Recogida Gratis 2h — Tienda Girona C/ Argenteria 25</option>
+            <option value="madrid">Recogida Gratis 2h — Tienda Madrid C/ Mayor 82</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="padding:22px 32px; border-top:1px solid var(--line); background:var(--sand);">
+        <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--taupe); margin-bottom:4px;">
+          <span>Subtotal piezas</span>
+          <span class="mono" id="bagSub">23,50 €</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--green); font-weight:600; margin-bottom:10px;">
+          <span>Descuento Trío Coleccionista (-15%)</span>
+          <span class="mono" id="bagDisc">0,00 €</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:1.15rem; font-weight:700; border-top:1px solid var(--line); padding-top:10px; margin-bottom:14px;">
+          <span>Total a pagar</span>
+          <span class="mono" id="bagSum">23,50 €</span>
+        </div>
+        <button type="button" class="btn-add-torno" id="checkoutBtn">
+          <span>Simular Pago Rápido (Apple Pay / Bizum)</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toastMsg">Figura cargada en el torno de personalización</div>
+
+  <script>
+    const ITEMS = [
+      { id: 'payes', ref: 'MOLDE #0001 · 10 CM', name: 'Payés Catalán con Pipa', rec: 'Tradición & Crónica', price: 19.00, slug: 'caganer-abuelo-campesino-catalan-pipa-10', angles: [21754, 21755, 21756, 21757] },
+      { id: 'rosalia', ref: 'MOLDE #1951 · 9,5 CM', name: 'Rosalía Lux', rec: 'Música & Cine', price: 23.00, slug: 'rosalia-lux', angles: [21496, 21497, 21498, 21497] },
+      { id: 'cubarsi', ref: 'MOLDE #2032 · 9 CM', name: 'Pau Cubarsí', rec: 'Fútbol & Deporte', price: 21.00, slug: 'pau-cubarsi-espana', angles: [21918, 21919, 21920, 21921] },
+      { id: 'messi', ref: 'MOLDE #1640 · 9 CM', name: 'Leo Messi Balón de Oro', rec: 'Fútbol & Deporte', price: 23.00, slug: 'leo-messi-pelota-de-oro', angles: [20477, 20478, 20479, 20480] },
+      { id: 'chaplin', ref: 'MOLDE #1390 · 9,5 CM', name: 'Charles Chaplin (Charlot)', rec: 'Música & Cine', price: 22.00, slug: 'charles-chaplin', angles: [19790, 19791, 19792, 19793] },
+      { id: 'papa-leon', ref: 'MOLDE #1909 · 9,5 CM', name: 'Papa León XIV', rec: 'Tradición & Crónica', price: 22.00, slug: 'papa-leon-xiv', angles: [19009, 19006, 19008, 19007] },
+      { id: 'cruyff', ref: 'MOLDE #2019 · 9 CM', name: 'Johan Cruyff', rec: 'Fútbol & Deporte', price: 22.00, slug: 'johan-cruyff-holanda', angles: [21870, 21871, 21872, 21873] },
+      { id: 'winehouse', ref: 'MOLDE #1420 · 9,5 CM', name: 'Amy Winehouse', rec: 'Música & Cine', price: 22.00, slug: 'caganer-amy-whitehouse', angles: [19888, 19889, 19890, 19891] },
+      { id: 'cat-barca', ref: 'MOLDE #1955 · 9 CM', name: 'Mascota CAT Barça', rec: 'Fútbol & Deporte', price: 22.00, slug: 'cat-barca', angles: [19511, 19512, 19513, 19514] },
+      { id: 'nico', ref: 'MOLDE #2028 · 9 CM', name: 'Nico Williams', rec: 'Fútbol & Deporte', price: 21.00, slug: 'nico-williams-espana', angles: [21900, 21901, 21902, 21903] },
+      { id: 'angus', ref: 'MOLDE #1435 · 9 CM', name: 'Angus Young (AC/DC)', rec: 'Música & Cine', price: 22.00, slug: 'caganer-angus-young-acdc', angles: [19935, 19936, 19937, 19938] },
+      { id: 'trump', ref: 'MOLDE #1510 · 9,5 CM', name: 'Donald Trump', rec: 'Tradición & Crónica', price: 22.00, slug: 'caganer-donald-trump', angles: [20201, 20202, 20203, 20204] }
+    ];
+
+    const ANGLE_NAMES = ['0° Frente', '90° Perfil', '180° Culo', '270° Lado'];
+    const DEGREE_LABELS = ['VISTA 0° · FRENTE', 'VISTA 90° · PERFIL IZQ', 'VISTA 180° · ESPALDA (EL CULO)', 'VISTA 270° · PERFIL DER'];
+
+    let currentItem = ITEMS[0];
+    let currentAngleIdx = 0;
+    let currentWood = 'walnut';
+    let woodCost = 4.50;
+    let activeRec = 'all';
+    let searchQuery = '';
+    let globalBackView = false;
+    let spinTimer = null;
+
+    let bag = [
+      {
+        name: ITEMS[0].name,
+        details: 'Peana Nogal + Latón: “Per a en Joan · Nadal 2026”',
+        price: 23.50,
+        img: imgUrl(ITEMS[0].slug, ITEMS[0].angles[0])
+      }
+    ];
+
+    function imgUrl(slug, id) {
+      return `https://caganer.b-cdn.net/${id}-large_default/${slug}.jpg`;
+    }
+
+    function fmt(n) {
+      return n.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = text;
+      t.classList.add('visible');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('visible'), 2200);
+    }
+
+    function calcCurrentTotal() {
+      let p = currentItem.price + woodCost;
+      if (document.getElementById('chkGiftBox').checked) p += 3.50;
+      return p;
+    }
+
+    // Render Left-Hand Live Torno
+    function renderTorno() {
+      document.getElementById('tornoRef').textContent = `TORNO EN VIVO · ${currentItem.ref}`;
+      document.getElementById('tornoTitle').textContent = currentItem.name;
+      document.getElementById('tornoBasePrice').textContent = fmt(currentItem.price);
+      document.getElementById('tornoMainImg').src = imgUrl(currentItem.slug, currentItem.angles[currentAngleIdx]);
+      document.getElementById('degreePill').textContent = DEGREE_LABELS[currentAngleIdx];
+      document.getElementById('angleSlider').value = currentAngleIdx;
+      document.getElementById('totalConfigPrice').textContent = `${fmt(calcCurrentTotal())} →`;
+
+      const strip = document.getElementById('fourAnglesStrip');
+      strip.innerHTML = currentItem.angles.map((aid, idx) => `
+        <button type="button" class="angle-thumb ${idx === currentAngleIdx ? 'active' : ''}" data-idx="${idx}">
+          <img src="${imgUrl(currentItem.slug, aid)}" alt="${ANGLE_NAMES[idx]}">
+          <span>${ANGLE_NAMES[idx]}</span>
+        </button>
+      `).join('');
+
+      strip.querySelectorAll('.angle-thumb').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentAngleIdx = Number(btn.dataset.idx);
+      
+    // Live Palette Switcher
+    function applyPalette(themeName) {
+      if (themeName === 'sand') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', themeName);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+    });
+
+    renderTorno();
+        });
+      });
+    }
+
+    // 360 Slider & Keyboard arrows
+    document.getElementById('angleSlider').addEventListener('input', (e) => {
+      currentAngleIdx = Number(e.target.value);
+  
+    // Live Palette Switcher
+    function applyPalette(themeName) {
+      if (themeName === 'sand') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', themeName);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+    });
+
+    renderTorno();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') {
+        currentAngleIdx = (currentAngleIdx + 1) % 4;
+    
+    // Live Palette Switcher
+    function applyPalette(themeName) {
+      if (themeName === 'sand') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', themeName);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+    });
+
+    renderTorno();
+      } else if (e.key === 'ArrowLeft') {
+        currentAngleIdx = (currentAngleIdx + 3) % 4;
+    
+    // Live Palette Switcher
+    function applyPalette(themeName) {
+      if (themeName === 'sand') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', themeName);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+    });
+
+    renderTorno();
+      }
+    });
+
+    // Auto-Spin 360° Toggle
+    document.getElementById('autoSpinBtn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (spinTimer) {
+        clearInterval(spinTimer);
+        spinTimer = null;
+        btn.classList.remove('spinning');
+        btn.textContent = '↻ AUTO-GIRO 360°: OFF';
+      } else {
+        spinTimer = setInterval(() => {
+          currentAngleIdx = (currentAngleIdx + 1) % 4;
+      
+    // Live Palette Switcher
+    function applyPalette(themeName) {
+      if (themeName === 'sand') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', themeName);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+    });
+
+    renderTorno();
+        }, 950);
+        btn.classList.add('spinning');
+        btn.textContent = '↻ AUTO-GIRO 360°: ON';
+      }
+    });
+
+    // Wood Base Selector
+    document.querySelectorAll('.wood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wood-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentWood = btn.dataset.wood;
+        woodCost = Number(btn.dataset.cost);
+
+        const baseBox = document.getElementById('liveBaseBox');
+        baseBox.className = `pedestal-plaque ${currentWood}`;
+        const inputEl = document.getElementById('plaqueInput');
+        if (currentWood === 'none') {
+          document.getElementById('livePlaque').textContent = 'Base original de barro (sin peana extra)';
+          inputEl.disabled = true;
+          inputEl.style.opacity = '0.5';
+        } else {
+          inputEl.disabled = false;
+          inputEl.style.opacity = '1';
+          const txt = inputEl.value.trim() || 'Nadal 2026';
+          document.getElementById('livePlaque').textContent = `“${txt}”`;
+        }
+    
+    // Live Palette Switcher
+    function applyPalette(themeName) {
+      if (themeName === 'sand') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', themeName);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+    });
+
+    renderTorno();
+      });
+    });
+
+    // Live Plaque Input & Quick Chips
+    document.getElementById('plaqueInput').addEventListener('input', (e) => {
+      if (currentWood === 'none') return;
+      const txt = e.target.value.trim();
+      document.getElementById('livePlaque').textContent = txt ? `“${txt}”` : '“Sin inscripción”';
+    });
+
+    document.querySelectorAll('.quick-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (currentWood === 'none') {
+          document.querySelector('[data-wood="walnut"]').click();
+        }
+        const input = document.getElementById('plaqueInput');
+        input.value = chip.dataset.text;
+        document.getElementById('livePlaque').textContent = `“${chip.dataset.text}”`;
+      });
+    });
+
+    document.getElementById('chkGiftBox').addEventListener('change', () => {
+  
+    // Live Palette Switcher
+    function applyPalette(themeName) {
+      if (themeName === 'sand') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', themeName);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+    });
+
+    renderTorno();
+    });
+
+    document.getElementById('addCustomBtn').addEventListener('click', () => {
+      const hasBox = document.getElementById('chkGiftBox').checked;
+      const txt = document.getElementById('plaqueInput').value.trim() || 'Nadal 2026';
+      const parts = [];
+      if (currentWood === 'walnut') parts.push(`Peana Nogal + Latón: “${txt}”`);
+      else if (currentWood === 'oak') parts.push(`Peana Roble Pirograbado: “${txt}”`);
+      else parts.push('Sin peana extra');
+
+      if (hasBox) parts.push('Estuche madera + Certificado');
+
+      bag.push({
+        name: currentItem.name,
+        details: parts.join(' · '),
+        price: calcCurrentTotal(),
+        img: imgUrl(currentItem.slug, currentItem.angles[0])
+      });
+      updateBagUI();
+      document.getElementById('bagDrawer').showModal();
+    });
+
+    // Render Right-Hand Vault Niches
+    function renderNiches() {
+      const grid = document.getElementById('nicheGrid');
+      const list = ITEMS.filter(x => {
+        const mRec = activeRec === 'all' || x.rec === activeRec;
+        const mQ = x.name.toLowerCase().includes(searchQuery) || x.rec.toLowerCase().includes(searchQuery);
+        return mRec && mQ;
+      });
+
+      const defAngle = globalBackView ? 2 : 0;
+      const hovAngle = globalBackView ? 0 : 2;
+
+      grid.innerHTML = list.map(item => {
+        const isSel = item.id === currentItem.id;
+        return `
+          <article class="card ${isSel ? 'active-in-torno' : ''}">
+            <img
+              id="niche-img-${item.id}"
+              src="${imgUrl(item.slug, item.angles[defAngle])}"
+              data-default="${imgUrl(item.slug, item.angles[defAngle])}"
+              data-hover="${imgUrl(item.slug, item.angles[hovAngle])}"
+              alt="${item.name}"
+              loading="lazy"
+            >
+            <header>
+              <h3>
+                <a href="#torno-${item.id}" class="card-link" data-load="${item.id}">${item.name}</a>
+              </h3>
+              <span class="niche-price">${fmt(item.price)}</span>
+            </header>
+            <footer>
+              <button type="button" class="btn-load-torno ${isSel ? 'selected' : ''}" data-load="${item.id}">
+                <span>${isSel ? '✓ En el torno izquierdo' : '← Subir al torno en vivo'}</span>
+              </button>
+              <button type="button" class="btn-niche-flip" data-flip-card="${item.id}" title="Alternar Frente / Espalda">
+                180°
+              </button>
+            </footer>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('article.card').forEach(card => {
+        const img = card.querySelector('img');
+        card.addEventListener('mouseenter', () => { img.src = img.dataset.hover; });
+        card.addEventListener('mouseleave', () => { img.src = img.dataset.default; });
+      });
+
+      grid.querySelectorAll('[data-load]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const found = ITEMS.find(x => x.id === el.dataset.load);
+          if (found) {
+            currentItem = found;
+            currentAngleIdx = globalBackView ? 2 : 0;
+        
+    // Live Palette Switcher
+    function applyPalette(themeName) {
+      if (themeName === 'sand') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', themeName);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+    });
+
+    renderTorno();
+            renderNiches();
+            showToast(`"${found.name}" cargado en el torno de personalización`);
+          }
+        });
+      });
+
+      grid.querySelectorAll('[data-flip-card]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.flipCard;
+          const img = document.getElementById(`niche-img-${id}`);
+          const tmp = img.dataset.default;
+          img.dataset.default = img.dataset.hover;
+          img.dataset.hover = tmp;
+          img.src = img.dataset.default;
+        });
+      });
+    }
+
+    document.querySelectorAll('input[name="rec"]').forEach(r => {
+      r.addEventListener('change', (e) => {
+        activeRec = e.target.value;
+        renderNiches();
+      });
+    });
+
+    document.getElementById('gallerySearch').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderNiches();
+    });
+
+    document.getElementById('flipAllBtn').addEventListener('click', (e) => {
+      globalBackView = !globalBackView;
+      e.currentTarget.classList.toggle('active', globalBackView);
+      e.currentTarget.textContent = globalBackView
+        ? '↻ VOLVER A VISTA FRONTAL'
+        : '↻ VER TODAS DE ESPALDAS (EL CULO)';
+      currentAngleIdx = globalBackView ? 2 : 0;
+  
+    // Live Palette Switcher
+    function applyPalette(themeName) {
+      if (themeName === 'sand') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', themeName);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+    });
+
+    renderTorno();
+      renderNiches();
+    });
+
+    function removeBagIdx(idx) {
+      bag.splice(idx, 1);
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      document.getElementById('bagCount').textContent = `(${bag.length})`;
+      const sub = bag.reduce((s, x) => s + x.price, 0);
+      const disc = bag.length >= 3 ? sub * 0.15 : 0;
+      const tot = sub - disc;
+
+      const rem = Math.max(0, 3 - bag.length);
+      document.getElementById('packPromoBox').innerHTML = rem === 0
+        ? '<strong>¡Trío completado!</strong> Tienes un <strong>15% de descuento</strong> aplicado en todo tu pedido.'
+        : `Añade <strong>${rem} pieza${rem > 1 ? 's' : ''} más</strong> desde las hornacinas para activar el <strong>15% de descuento por Trío</strong>.`;
+
+      document.getElementById('bagSub').textContent = fmt(sub);
+      document.getElementById('bagDisc').textContent = disc > 0 ? `-${fmt(disc)}` : '0,00 €';
+      document.getElementById('bagSum').textContent = fmt(tot);
+
+      document.getElementById('bagList').innerHTML = bag.map((b, i) => `
+        <div style="display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line);">
+          <img src="${b.img}" alt="${b.name}" style="width:48px; height:48px; object-fit:contain; mix-blend-mode:multiply;">
+          <div style="flex:1;">
+            <strong class="serif" style="font-size:1.05rem;">${b.name}</strong>
+            <div style="font-size:0.74rem; color:var(--taupe);">${b.details}</div>
+            <div class="mono" style="font-size:0.78rem; font-weight:600; margin-top:2px;">${fmt(b.price)}</div>
+          </div>
+          <button type="button" class="btn-niche-flip" onclick="removeBagIdx(${i})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('openBagBtn').addEventListener('click', () => {
+      document.getElementById('bagDrawer').showModal();
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      const mode = document.getElementById('deliverySelect').selectedOptions[0].text;
+      alert(`¡Simulación completada!\n\nPiezas en el pedido: ${bag.length}\nEntrega: ${mode}\nTotal: ${document.getElementById('bagSum').textContent}`);
+    });
+
+    // Top-layer dialog management per `light-dismiss-a-dialog` and `animate-to-from-top-layer`
+    let supportsDisplayTransition;
+    function canTransitionDisplay() {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+        return false;
+      }
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    }
+
+    function supportsTopLayerExit() {
+      return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+    }
+
+    async function closeTopLayer(element) {
+      if (!supportsTopLayerExit()) {
+        element.setAttribute('data-closing', '');
+        const animations = element.getAnimations({ subtree: true });
+        if (animations.length > 0) {
+          await Promise.race([
+            Promise.allSettled(animations.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 2000)),
+          ]);
+        }
+        if (!element.hasAttribute('data-closing')) return;
+        element.removeAttribute('data-closing');
+      }
+      element.close();
+    }
+
+    document.querySelectorAll('dialog').forEach((dialog) => {
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeTopLayer(dialog);
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dialog.addEventListener('click', (event) => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          const isDialogContent = (
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width
+          );
+          if (isDialogContent) return;
+          closeTopLayer(dialog);
+        });
+      }
+    });
+
+    document.querySelectorAll('[data-close-dlg]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = document.getElementById(btn.dataset.closeDlg);
+        if (d) closeTopLayer(d);
+      });
+    });
+
+
+    // Live Palette Switcher
+    function applyPalette(themeName) {
+      if (themeName === 'sand') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', themeName);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+    });
+
+    renderTorno();
+    renderNiches();
+    updateBagUI();
+  </script>
+</body>
+</html>
