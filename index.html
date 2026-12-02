@@ -1426,6 +1426,8 @@ function renderTorno() {
   document.getElementById('tornoTitle').textContent = currentItem.name;
   document.getElementById('tornoBasePrice').textContent = fmt(currentItem.price);
   const mainImg = document.getElementById('tornoMainImg');
+  const fallback0 = getAngleUrl(currentItem, 0);
+  mainImg.onerror = () => { mainImg.onerror = null; mainImg.src = fallback0; };
   mainImg.src = getAngleUrl(currentItem, currentAngleIdx);
   mainImg.alt = currentItem.name;
   document.getElementById('degreePill').textContent = DEGREE_LABELS[currentAngleIdx];
@@ -1435,7 +1437,7 @@ function renderTorno() {
   const strip = document.getElementById('fourAnglesStrip');
   strip.innerHTML = currentItem.angles.map((aUrl, idx) => `
     <button type="button" class="angle-thumb ${idx === currentAngleIdx ? 'active' : ''}" data-idx="${idx}">
-      <img src="${aUrl}" alt="${ANGLE_NAMES[idx]}" loading="lazy">
+      <img src="${aUrl}" onerror="this.onerror=null;this.src='${fallback0}'" alt="${ANGLE_NAMES[idx]}" loading="lazy">
       <span>${ANGLE_NAMES[idx]}</span>
     </button>
   `).join('');
@@ -1563,6 +1565,7 @@ function renderNiches() {
       const isSel = item.id === currentItem.id;
       const defSrc = getAngleUrl(item, defAngle);
       const hovSrc = getAngleUrl(item, hovAngle);
+      const fb0 = getAngleUrl(item, 0);
       return `
         <article class="card ${isSel ? 'active-in-torno' : ''}">
           <img
@@ -1570,6 +1573,7 @@ function renderNiches() {
             src="${defSrc}"
             data-default="${defSrc}"
             data-hover="${hovSrc}"
+            onerror="this.onerror=null;this.src='${fb0}'"
             alt="${item.name.replace(/"/g, '&quot;')}"
             loading="lazy"
           >
