@@ -1091,8 +1091,8 @@
       </div>
 
       <div class="header-nav">
-        <a href="#hornacinas" class="nav-link">Las Hornacinas (12)</a>
-        <a href="#obrador" class="nav-link">El Obrador & 9 Botigues</a>
+        <a href="#hornacinas" class="nav-link" id="navCatalogCount">Las Hornacinas (832)</a>
+        <a href="#obrador" class="nav-link">El Obrador & 12 Botigues</a>
         <button type="button" class="btn-bag" id="openBagBtn">
           <span>Cesta del Obrador</span>
           <span class="mono" id="bagCount">(1)</span>
@@ -1197,28 +1197,24 @@
           </div>
         </div>
 
-        <div class="recipient-bar" role="radiogroup" aria-label="Filtrar por destinatario">
+        <div class="recipient-bar" id="recipientBar" role="radiogroup" aria-label="Filtrar por categoría">
           <label class="card recipient-tab">
             <input type="radio" name="rec" value="all" checked>
-            <span>Todas las hornacinas (12)</span>
-          </label>
-          <label class="card recipient-tab">
-            <input type="radio" name="rec" value="Fútbol & Deporte">
-            <span>Para el futbolero / culé (5)</span>
-          </label>
-          <label class="card recipient-tab">
-            <input type="radio" name="rec" value="Música & Cine">
-            <span>Para amantes de música y cine (4)</span>
-          </label>
-          <label class="card recipient-tab">
-            <input type="radio" name="rec" value="Tradición & Crónica">
-            <span>Tradición, Pesebre & Crónica (3)</span>
+            <span>Todas las hornacinas</span>
           </label>
         </div>
       </div>
 
       <!-- 3-Column Arched Niche Grid -->
       <div class="niche-grid" id="nicheGrid"></div>
+
+      <!-- Pagination / Load More Bar -->
+      <div id="loadMoreWrap" style="margin-top:32px; text-align:center; display:none;">
+        <div class="mono" id="showingCountText" style="font-size:0.74rem; color:var(--taupe); margin-bottom:10px;"></div>
+        <button type="button" id="loadMoreBtn" class="btn-flip-all" style="padding:11px 26px; font-size:0.78rem;">
+          Cargar 36 hornacinas más ↓
+        </button>
+      </div>
 
       <!-- Documentary Obrador & 9 Botigues Section -->
       <section class="obrador-story-block" id="obrador">
@@ -1298,570 +1294,503 @@
   <div class="toast" id="toastMsg">Figura cargada en el torno de personalización</div>
 
   <script>
-    const ITEMS = [
-      { id: 'payes', ref: 'MOLDE #0001 · 10 CM', name: 'Payés Catalán con Pipa', rec: 'Tradición & Crónica', price: 19.00, slug: 'caganer-abuelo-campesino-catalan-pipa-10', angles: [21754, 21755, 21756, 21757] },
-      { id: 'rosalia', ref: 'MOLDE #1951 · 9,5 CM', name: 'Rosalía Lux', rec: 'Música & Cine', price: 23.00, slug: 'rosalia-lux', angles: [21496, 21497, 21498, 21497] },
-      { id: 'cubarsi', ref: 'MOLDE #2032 · 9 CM', name: 'Pau Cubarsí', rec: 'Fútbol & Deporte', price: 21.00, slug: 'pau-cubarsi-espana', angles: [21918, 21919, 21920, 21921] },
-      { id: 'messi', ref: 'MOLDE #1640 · 9 CM', name: 'Leo Messi Balón de Oro', rec: 'Fútbol & Deporte', price: 23.00, slug: 'leo-messi-pelota-de-oro', angles: [20477, 20478, 20479, 20480] },
-      { id: 'chaplin', ref: 'MOLDE #1390 · 9,5 CM', name: 'Charles Chaplin (Charlot)', rec: 'Música & Cine', price: 22.00, slug: 'charles-chaplin', angles: [19790, 19791, 19792, 19793] },
-      { id: 'papa-leon', ref: 'MOLDE #1909 · 9,5 CM', name: 'Papa León XIV', rec: 'Tradición & Crónica', price: 22.00, slug: 'papa-leon-xiv', angles: [19009, 19006, 19008, 19007] },
-      { id: 'cruyff', ref: 'MOLDE #2019 · 9 CM', name: 'Johan Cruyff', rec: 'Fútbol & Deporte', price: 22.00, slug: 'johan-cruyff-holanda', angles: [21870, 21871, 21872, 21873] },
-      { id: 'winehouse', ref: 'MOLDE #1420 · 9,5 CM', name: 'Amy Winehouse', rec: 'Música & Cine', price: 22.00, slug: 'caganer-amy-whitehouse', angles: [19888, 19889, 19890, 19891] },
-      { id: 'cat-barca', ref: 'MOLDE #1955 · 9 CM', name: 'Mascota CAT Barça', rec: 'Fútbol & Deporte', price: 22.00, slug: 'cat-barca', angles: [19511, 19512, 19513, 19514] },
-      { id: 'nico', ref: 'MOLDE #2028 · 9 CM', name: 'Nico Williams', rec: 'Fútbol & Deporte', price: 21.00, slug: 'nico-williams-espana', angles: [21900, 21901, 21902, 21903] },
-      { id: 'angus', ref: 'MOLDE #1435 · 9 CM', name: 'Angus Young (AC/DC)', rec: 'Música & Cine', price: 22.00, slug: 'caganer-angus-young-acdc', angles: [19935, 19936, 19937, 19938] },
-      { id: 'trump', ref: 'MOLDE #1510 · 9,5 CM', name: 'Donald Trump', rec: 'Tradición & Crónica', price: 22.00, slug: 'caganer-donald-trump', angles: [20201, 20202, 20203, 20204] }
-    ];
+const FALLBACK_ITEMS = [
+  { id: 'payes', ref: 'MOLDE #0001 · 10 CM', name: 'Payés Catalán con Pipa', rec: 'Tradición & Catalunya', isNew: false, price: 19.00, angles: [
+    'https://caganer.b-cdn.net/21754-large_default/caganer-abuelo-campesino-catalan-pipa-10.jpg',
+    'https://caganer.b-cdn.net/21755-large_default/caganer-abuelo-campesino-catalan-pipa-10.jpg',
+    'https://caganer.b-cdn.net/21756-large_default/caganer-abuelo-campesino-catalan-pipa-10.jpg',
+    'https://caganer.b-cdn.net/21757-large_default/caganer-abuelo-campesino-catalan-pipa-10.jpg'
+  ]},
+  { id: 'rosalia', ref: 'MOLDE #1951 · 9,5 CM', name: 'Rosalía Lux', rec: 'Cine, Música & Pop', isNew: true, price: 23.00, angles: [
+    'https://caganer.b-cdn.net/21496-large_default/rosalia-lux.jpg',
+    'https://caganer.b-cdn.net/21497-large_default/rosalia-lux.jpg',
+    'https://caganer.b-cdn.net/21498-large_default/rosalia-lux.jpg',
+    'https://caganer.b-cdn.net/21497-large_default/rosalia-lux.jpg'
+  ]},
+  { id: 'cubarsi', ref: 'MOLDE #2032 · 9 CM', name: 'Pau Cubarsí', rec: 'Fútbol & Deportes', isNew: true, price: 21.00, angles: [
+    'https://caganer.b-cdn.net/21918-large_default/pau-cubarsi-espana.jpg',
+    'https://caganer.b-cdn.net/21919-large_default/pau-cubarsi-espana.jpg',
+    'https://caganer.b-cdn.net/21920-large_default/pau-cubarsi-espana.jpg',
+    'https://caganer.b-cdn.net/21921-large_default/pau-cubarsi-espana.jpg'
+  ]},
+  { id: 'messi', ref: 'MOLDE #1640 · 9 CM', name: 'Leo Messi Balón de Oro', rec: 'Fútbol & Deportes', isNew: false, price: 23.00, angles: [
+    'https://caganer.b-cdn.net/20477-large_default/leo-messi-pelota-de-oro.jpg',
+    'https://caganer.b-cdn.net/20478-large_default/leo-messi-pelota-de-oro.jpg',
+    'https://caganer.b-cdn.net/20479-large_default/leo-messi-pelota-de-oro.jpg',
+    'https://caganer.b-cdn.net/20480-large_default/leo-messi-pelota-de-oro.jpg'
+  ]}
+];
 
-    const ANGLE_NAMES = ['0° Frente', '90° Perfil', '180° Culo', '270° Lado'];
-    const DEGREE_LABELS = ['VISTA 0° · FRENTE', 'VISTA 90° · PERFIL IZQ', 'VISTA 180° · ESPALDA (EL CULO)', 'VISTA 270° · PERFIL DER'];
+let ITEMS = [...FALLBACK_ITEMS];
+const ANGLE_NAMES = ['0° Frente', '90° Perfil', '180° Culo', '270° Lado'];
+const DEGREE_LABELS = ['VISTA 0° · FRENTE', 'VISTA 90° · PERFIL IZQ', 'VISTA 180° · ESPALDA (EL CULO)', 'VISTA 270° · PERFIL DER'];
 
-    let currentItem = ITEMS[0];
-    let currentAngleIdx = 0;
-    let currentWood = 'walnut';
-    let woodCost = 4.50;
-    let activeRec = 'all';
-    let searchQuery = '';
-    let globalBackView = false;
-    let spinTimer = null;
+let currentItem = ITEMS[0];
+let currentAngleIdx = 0;
+let currentWood = 'walnut';
+let woodCost = 4.50;
+let activeRec = 'all';
+let searchQuery = '';
+let globalBackView = false;
+let spinTimer = null;
+let visibleLimit = 36;
 
-    let bag = [
-      {
-        name: ITEMS[0].name,
-        details: 'Peana Nogal + Latón: “Per a en Joan · Nadal 2026”',
-        price: 23.50,
-        img: imgUrl(ITEMS[0].slug, ITEMS[0].angles[0])
-      }
-    ];
+function normStr(s) {
+  return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
 
-    function imgUrl(slug, id) {
-      return `https://caganer.b-cdn.net/${id}-large_default/${slug}.jpg`;
-    }
+function getAngleUrl(item, idx) {
+  if (!item || !item.angles || !item.angles.length) return '';
+  return item.angles[idx] || item.angles[0];
+}
 
-    function fmt(n) {
-      return n.toFixed(2).replace('.', ',') + ' €';
-    }
+function fmt(n) {
+  return Number(n).toFixed(2).replace('.', ',') + ' €';
+}
 
-    function showToast(text) {
-      const t = document.getElementById('toastMsg');
-      t.textContent = text;
-      t.classList.add('visible');
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove('visible'), 2200);
-    }
+let bag = [
+  {
+    name: ITEMS[0].name,
+    details: 'Peana Nogal + Latón: “Per a en Joan · Nadal 2026”',
+    price: 23.50,
+    img: getAngleUrl(ITEMS[0], 0)
+  }
+];
 
-    function calcCurrentTotal() {
-      let p = currentItem.price + woodCost;
-      if (document.getElementById('chkGiftBox').checked) p += 3.50;
-      return p;
-    }
+function showToast(text) {
+  const t = document.getElementById('toastMsg');
+  t.textContent = text;
+  t.classList.add('visible');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('visible'), 2200);
+}
 
-    // Render Left-Hand Live Torno
-    function renderTorno() {
-      document.getElementById('tornoRef').textContent = `TORNO EN VIVO · ${currentItem.ref}`;
-      document.getElementById('tornoTitle').textContent = currentItem.name;
-      document.getElementById('tornoBasePrice').textContent = fmt(currentItem.price);
-      document.getElementById('tornoMainImg').src = imgUrl(currentItem.slug, currentItem.angles[currentAngleIdx]);
-      document.getElementById('degreePill').textContent = DEGREE_LABELS[currentAngleIdx];
-      document.getElementById('angleSlider').value = currentAngleIdx;
-      document.getElementById('totalConfigPrice').textContent = `${fmt(calcCurrentTotal())} →`;
+function calcCurrentTotal() {
+  let p = currentItem.price + woodCost;
+  if (document.getElementById('chkGiftBox').checked) p += 3.50;
+  return p;
+}
 
-      const strip = document.getElementById('fourAnglesStrip');
-      strip.innerHTML = currentItem.angles.map((aid, idx) => `
-        <button type="button" class="angle-thumb ${idx === currentAngleIdx ? 'active' : ''}" data-idx="${idx}">
-          <img src="${imgUrl(currentItem.slug, aid)}" alt="${ANGLE_NAMES[idx]}">
-          <span>${ANGLE_NAMES[idx]}</span>
-        </button>
-      `).join('');
+function applyPalette(themeName) {
+  if (themeName === 'sand') {
+    document.body.removeAttribute('data-theme');
+  } else {
+    document.body.setAttribute('data-theme', themeName);
+  }
+  document.querySelectorAll('[data-set-theme]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+  });
+}
 
-      strip.querySelectorAll('.angle-thumb').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentAngleIdx = Number(btn.dataset.idx);
-      
-    // Live Palette Switcher
-    function applyPalette(themeName) {
-      if (themeName === 'sand') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
-    }
+document.querySelectorAll('[data-set-theme]').forEach(btn => {
+  btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+});
 
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+function renderCategoryTabs() {
+  const counts = {};
+  let newCount = 0;
+  ITEMS.forEach(it => {
+    counts[it.rec] = (counts[it.rec] || 0) + 1;
+    if (it.isNew) newCount++;
+  });
+
+  const order = ['Famosos & Política', 'Cine, Música & Pop', 'Fútbol & Deportes', 'Tradición & Catalunya', 'Oficios', 'Banderas & Mundo', 'Tradición & Otros', 'Animales & Otros'];
+  const tabs = [{ val: 'all', label: `Todas (${ITEMS.length})` }];
+  if (newCount > 0) tabs.push({ val: '__NEW__', label: `★ Novedades (${newCount})` });
+  order.forEach(cat => {
+    if (counts[cat]) tabs.push({ val: cat, label: `${cat} (${counts[cat]})` });
+  });
+
+  const bar = document.getElementById('recipientBar');
+  bar.innerHTML = tabs.map(t => `
+    <label class="card recipient-tab">
+      <input type="radio" name="rec" value="${t.val}" ${activeRec === t.val ? 'checked' : ''}>
+      <span>${t.label}</span>
+    </label>
+  `).join('');
+
+  bar.querySelectorAll('input[name="rec"]').forEach(r => {
+    r.addEventListener('change', (e) => {
+      activeRec = e.target.value;
+      visibleLimit = 36;
+      renderNiches();
     });
+  });
 
+  const navEl = document.getElementById('navCatalogCount');
+  if (navEl) navEl.textContent = `Las Hornacinas (${ITEMS.length})`;
+}
+
+function renderTorno() {
+  document.getElementById('tornoRef').textContent = `TORNO EN VIVO · ${currentItem.ref}`;
+  document.getElementById('tornoTitle').textContent = currentItem.name;
+  document.getElementById('tornoBasePrice').textContent = fmt(currentItem.price);
+  const mainImg = document.getElementById('tornoMainImg');
+  mainImg.src = getAngleUrl(currentItem, currentAngleIdx);
+  mainImg.alt = currentItem.name;
+  document.getElementById('degreePill').textContent = DEGREE_LABELS[currentAngleIdx];
+  document.getElementById('angleSlider').value = currentAngleIdx;
+  document.getElementById('totalConfigPrice').textContent = `${fmt(calcCurrentTotal())} →`;
+
+  const strip = document.getElementById('fourAnglesStrip');
+  strip.innerHTML = currentItem.angles.map((aUrl, idx) => `
+    <button type="button" class="angle-thumb ${idx === currentAngleIdx ? 'active' : ''}" data-idx="${idx}">
+      <img src="${aUrl}" alt="${ANGLE_NAMES[idx]}" loading="lazy">
+      <span>${ANGLE_NAMES[idx]}</span>
+    </button>
+  `).join('');
+
+  strip.querySelectorAll('.angle-thumb').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentAngleIdx = Number(btn.dataset.idx);
+      renderTorno();
+    });
+  });
+}
+
+document.getElementById('angleSlider').addEventListener('input', (e) => {
+  currentAngleIdx = Number(e.target.value);
+  renderTorno();
+});
+
+window.addEventListener('keydown', (e) => {
+  if (document.activeElement.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') {
+    currentAngleIdx = (currentAngleIdx + 1) % 4;
     renderTorno();
-        });
-      });
-    }
-
-    // 360 Slider & Keyboard arrows
-    document.getElementById('angleSlider').addEventListener('input', (e) => {
-      currentAngleIdx = Number(e.target.value);
-  
-    // Live Palette Switcher
-    function applyPalette(themeName) {
-      if (themeName === 'sand') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
-    }
-
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
-    });
-
+  } else if (e.key === 'ArrowLeft') {
+    currentAngleIdx = (currentAngleIdx + 3) % 4;
     renderTorno();
-    });
+  }
+});
 
-    window.addEventListener('keydown', (e) => {
-      if (document.activeElement.tagName === 'INPUT') return;
-      if (e.key === 'ArrowRight') {
-        currentAngleIdx = (currentAngleIdx + 1) % 4;
-    
-    // Live Palette Switcher
-    function applyPalette(themeName) {
-      if (themeName === 'sand') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
+document.getElementById('autoSpinBtn').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  if (spinTimer) {
+    clearInterval(spinTimer);
+    spinTimer = null;
+    btn.classList.remove('spinning');
+    btn.textContent = '↻ AUTO-GIRO 360°: OFF';
+  } else {
+    spinTimer = setInterval(() => {
+      currentAngleIdx = (currentAngleIdx + 1) % 4;
+      renderTorno();
+    }, 950);
+    btn.classList.add('spinning');
+    btn.textContent = '↻ AUTO-GIRO 360°: ON';
+  }
+});
+
+document.querySelectorAll('.wood-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.wood-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentWood = btn.dataset.wood;
+    woodCost = Number(btn.dataset.cost);
+
+    const baseBox = document.getElementById('liveBaseBox');
+    baseBox.className = `pedestal-plaque ${currentWood}`;
+    const inputEl = document.getElementById('plaqueInput');
+    if (currentWood === 'none') {
+      document.getElementById('livePlaque').textContent = 'Base original de barro (sin peana extra)';
+      inputEl.disabled = true;
+      inputEl.style.opacity = '0.5';
+    } else {
+      inputEl.disabled = false;
+      inputEl.style.opacity = '1';
+      const txt = inputEl.value.trim() || 'Nadal 2026';
+      document.getElementById('livePlaque').textContent = `“${txt}”`;
     }
-
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
-    });
-
     renderTorno();
-      } else if (e.key === 'ArrowLeft') {
-        currentAngleIdx = (currentAngleIdx + 3) % 4;
-    
-    // Live Palette Switcher
-    function applyPalette(themeName) {
-      if (themeName === 'sand') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
+  });
+});
+
+document.getElementById('plaqueInput').addEventListener('input', (e) => {
+  if (currentWood === 'none') return;
+  const txt = e.target.value.trim();
+  document.getElementById('livePlaque').textContent = txt ? `“${txt}”` : '“Sin inscripción”';
+});
+
+document.querySelectorAll('.quick-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    if (currentWood === 'none') {
+      document.querySelector('[data-wood="walnut"]').click();
     }
+    const input = document.getElementById('plaqueInput');
+    input.value = chip.dataset.text;
+    document.getElementById('livePlaque').textContent = `“${chip.dataset.text}”`;
+  });
+});
 
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
-    });
+document.getElementById('chkGiftBox').addEventListener('change', () => renderTorno());
 
-    renderTorno();
-      }
-    });
+document.getElementById('addCustomBtn').addEventListener('click', () => {
+  const hasBox = document.getElementById('chkGiftBox').checked;
+  const txt = document.getElementById('plaqueInput').value.trim() || 'Nadal 2026';
+  const parts = [];
+  if (currentWood === 'walnut') parts.push(`Peana Nogal + Latón: “${txt}”`);
+  else if (currentWood === 'oak') parts.push(`Peana Roble Pirograbado: “${txt}”`);
+  else parts.push('Sin peana extra');
+  if (hasBox) parts.push('Estuche madera + Certificado');
 
-    // Auto-Spin 360° Toggle
-    document.getElementById('autoSpinBtn').addEventListener('click', (e) => {
-      const btn = e.currentTarget;
-      if (spinTimer) {
-        clearInterval(spinTimer);
-        spinTimer = null;
-        btn.classList.remove('spinning');
-        btn.textContent = '↻ AUTO-GIRO 360°: OFF';
-      } else {
-        spinTimer = setInterval(() => {
-          currentAngleIdx = (currentAngleIdx + 1) % 4;
-      
-    // Live Palette Switcher
-    function applyPalette(themeName) {
-      if (themeName === 'sand') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
-    }
+  bag.push({
+    name: currentItem.name,
+    details: parts.join(' · '),
+    price: calcCurrentTotal(),
+    img: getAngleUrl(currentItem, 0)
+  });
+  updateBagUI();
+  document.getElementById('bagDrawer').showModal();
+});
 
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
-    });
+function renderNiches() {
+  const grid = document.getElementById('nicheGrid');
+  const nq = normStr(searchQuery);
+  const list = ITEMS.filter(x => {
+    const mRec = activeRec === 'all' ? true : (activeRec === '__NEW__' ? x.isNew : x.rec === activeRec);
+    const mQ = !nq || normStr(x.name).includes(nq) || normStr(x.rec).includes(nq) || normStr(x.ref).includes(nq);
+    return mRec && mQ;
+  });
 
-    renderTorno();
-        }, 950);
-        btn.classList.add('spinning');
-        btn.textContent = '↻ AUTO-GIRO 360°: ON';
-      }
-    });
+  const slice = list.slice(0, visibleLimit);
+  const defAngle = globalBackView ? 2 : 0;
+  const hovAngle = globalBackView ? 0 : 2;
 
-    // Wood Base Selector
-    document.querySelectorAll('.wood-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.wood-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentWood = btn.dataset.wood;
-        woodCost = Number(btn.dataset.cost);
+  if (slice.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1; padding:48px 20px; text-align:center; color:var(--taupe);">No hemos encontrado ninguna figura con <strong>"${searchQuery}"</strong>. Prueba con otro personaje (ej. Messi, Rosalía, Dalí, Trump, Payés...).</div>`;
+  } else {
+    grid.innerHTML = slice.map(item => {
+      const isSel = item.id === currentItem.id;
+      const defSrc = getAngleUrl(item, defAngle);
+      const hovSrc = getAngleUrl(item, hovAngle);
+      return `
+        <article class="card ${isSel ? 'active-in-torno' : ''}">
+          <img
+            id="niche-img-${item.id}"
+            src="${defSrc}"
+            data-default="${defSrc}"
+            data-hover="${hovSrc}"
+            alt="${item.name.replace(/"/g, '&quot;')}"
+            loading="lazy"
+          >
+          <header>
+            <h3>
+              <a href="#torno-${item.id}" class="card-link" data-load="${item.id}">${item.name}</a>
+            </h3>
+            <span class="niche-price">${fmt(item.price)}</span>
+          </header>
+          <footer>
+            <button type="button" class="btn-load-torno ${isSel ? 'selected' : ''}" data-load="${item.id}">
+              <span>${isSel ? '✓ En el torno izquierdo' : '← Subir al torno en vivo'}</span>
+            </button>
+            <button type="button" class="btn-niche-flip" data-flip-card="${item.id}" title="Alternar Frente / Espalda">
+              180°
+            </button>
+          </footer>
+        </article>
+      `;
+    }).join('');
+  }
 
-        const baseBox = document.getElementById('liveBaseBox');
-        baseBox.className = `pedestal-plaque ${currentWood}`;
-        const inputEl = document.getElementById('plaqueInput');
-        if (currentWood === 'none') {
-          document.getElementById('livePlaque').textContent = 'Base original de barro (sin peana extra)';
-          inputEl.disabled = true;
-          inputEl.style.opacity = '0.5';
-        } else {
-          inputEl.disabled = false;
-          inputEl.style.opacity = '1';
-          const txt = inputEl.value.trim() || 'Nadal 2026';
-          document.getElementById('livePlaque').textContent = `“${txt}”`;
-        }
-    
-    // Live Palette Switcher
-    function applyPalette(themeName) {
-      if (themeName === 'sand') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
-    }
+  const wrap = document.getElementById('loadMoreWrap');
+  const countTxt = document.getElementById('showingCountText');
+  const loadBtn = document.getElementById('loadMoreBtn');
+  if (list.length > 0) {
+    wrap.style.display = 'block';
+    countTxt.textContent = `Mostrando ${slice.length} de ${list.length} figuras del catálogo real de caganer.com`;
+    loadBtn.style.display = slice.length < list.length ? 'inline-block' : 'none';
+  } else {
+    wrap.style.display = 'none';
+  }
 
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
-    });
+  grid.querySelectorAll('article.card').forEach(card => {
+    const img = card.querySelector('img');
+    card.addEventListener('mouseenter', () => { img.src = img.dataset.hover; });
+    card.addEventListener('mouseleave', () => { img.src = img.dataset.default; });
+  });
 
-    renderTorno();
-      });
-    });
-
-    // Live Plaque Input & Quick Chips
-    document.getElementById('plaqueInput').addEventListener('input', (e) => {
-      if (currentWood === 'none') return;
-      const txt = e.target.value.trim();
-      document.getElementById('livePlaque').textContent = txt ? `“${txt}”` : '“Sin inscripción”';
-    });
-
-    document.querySelectorAll('.quick-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        if (currentWood === 'none') {
-          document.querySelector('[data-wood="walnut"]').click();
-        }
-        const input = document.getElementById('plaqueInput');
-        input.value = chip.dataset.text;
-        document.getElementById('livePlaque').textContent = `“${chip.dataset.text}”`;
-      });
-    });
-
-    document.getElementById('chkGiftBox').addEventListener('change', () => {
-  
-    // Live Palette Switcher
-    function applyPalette(themeName) {
-      if (themeName === 'sand') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
-    }
-
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
-    });
-
-    renderTorno();
-    });
-
-    document.getElementById('addCustomBtn').addEventListener('click', () => {
-      const hasBox = document.getElementById('chkGiftBox').checked;
-      const txt = document.getElementById('plaqueInput').value.trim() || 'Nadal 2026';
-      const parts = [];
-      if (currentWood === 'walnut') parts.push(`Peana Nogal + Latón: “${txt}”`);
-      else if (currentWood === 'oak') parts.push(`Peana Roble Pirograbado: “${txt}”`);
-      else parts.push('Sin peana extra');
-
-      if (hasBox) parts.push('Estuche madera + Certificado');
-
-      bag.push({
-        name: currentItem.name,
-        details: parts.join(' · '),
-        price: calcCurrentTotal(),
-        img: imgUrl(currentItem.slug, currentItem.angles[0])
-      });
-      updateBagUI();
-      document.getElementById('bagDrawer').showModal();
-    });
-
-    // Render Right-Hand Vault Niches
-    function renderNiches() {
-      const grid = document.getElementById('nicheGrid');
-      const list = ITEMS.filter(x => {
-        const mRec = activeRec === 'all' || x.rec === activeRec;
-        const mQ = x.name.toLowerCase().includes(searchQuery) || x.rec.toLowerCase().includes(searchQuery);
-        return mRec && mQ;
-      });
-
-      const defAngle = globalBackView ? 2 : 0;
-      const hovAngle = globalBackView ? 0 : 2;
-
-      grid.innerHTML = list.map(item => {
-        const isSel = item.id === currentItem.id;
-        return `
-          <article class="card ${isSel ? 'active-in-torno' : ''}">
-            <img
-              id="niche-img-${item.id}"
-              src="${imgUrl(item.slug, item.angles[defAngle])}"
-              data-default="${imgUrl(item.slug, item.angles[defAngle])}"
-              data-hover="${imgUrl(item.slug, item.angles[hovAngle])}"
-              alt="${item.name}"
-              loading="lazy"
-            >
-            <header>
-              <h3>
-                <a href="#torno-${item.id}" class="card-link" data-load="${item.id}">${item.name}</a>
-              </h3>
-              <span class="niche-price">${fmt(item.price)}</span>
-            </header>
-            <footer>
-              <button type="button" class="btn-load-torno ${isSel ? 'selected' : ''}" data-load="${item.id}">
-                <span>${isSel ? '✓ En el torno izquierdo' : '← Subir al torno en vivo'}</span>
-              </button>
-              <button type="button" class="btn-niche-flip" data-flip-card="${item.id}" title="Alternar Frente / Espalda">
-                180°
-              </button>
-            </footer>
-          </article>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('article.card').forEach(card => {
-        const img = card.querySelector('img');
-        card.addEventListener('mouseenter', () => { img.src = img.dataset.hover; });
-        card.addEventListener('mouseleave', () => { img.src = img.dataset.default; });
-      });
-
-      grid.querySelectorAll('[data-load]').forEach(el => {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          const found = ITEMS.find(x => x.id === el.dataset.load);
-          if (found) {
-            currentItem = found;
-            currentAngleIdx = globalBackView ? 2 : 0;
-        
-    // Live Palette Switcher
-    function applyPalette(themeName) {
-      if (themeName === 'sand') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
-    }
-
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
-    });
-
-    renderTorno();
-            renderNiches();
-            showToast(`"${found.name}" cargado en el torno de personalización`);
-          }
-        });
-      });
-
-      grid.querySelectorAll('[data-flip-card]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.flipCard;
-          const img = document.getElementById(`niche-img-${id}`);
-          const tmp = img.dataset.default;
-          img.dataset.default = img.dataset.hover;
-          img.dataset.hover = tmp;
-          img.src = img.dataset.default;
-        });
-      });
-    }
-
-    document.querySelectorAll('input[name="rec"]').forEach(r => {
-      r.addEventListener('change', (e) => {
-        activeRec = e.target.value;
+  grid.querySelectorAll('[data-load]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const found = ITEMS.find(x => x.id === el.dataset.load);
+      if (found) {
+        currentItem = found;
+        currentAngleIdx = globalBackView ? 2 : 0;
+        renderTorno();
         renderNiches();
-      });
-    });
-
-    document.getElementById('gallerySearch').addEventListener('input', (e) => {
-      searchQuery = e.target.value.trim().toLowerCase();
-      renderNiches();
-    });
-
-    document.getElementById('flipAllBtn').addEventListener('click', (e) => {
-      globalBackView = !globalBackView;
-      e.currentTarget.classList.toggle('active', globalBackView);
-      e.currentTarget.textContent = globalBackView
-        ? '↻ VOLVER A VISTA FRONTAL'
-        : '↻ VER TODAS DE ESPALDAS (EL CULO)';
-      currentAngleIdx = globalBackView ? 2 : 0;
-  
-    // Live Palette Switcher
-    function applyPalette(themeName) {
-      if (themeName === 'sand') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
-    }
-
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
-    });
-
-    renderTorno();
-      renderNiches();
-    });
-
-    function removeBagIdx(idx) {
-      bag.splice(idx, 1);
-      updateBagUI();
-    }
-
-    function updateBagUI() {
-      document.getElementById('bagCount').textContent = `(${bag.length})`;
-      const sub = bag.reduce((s, x) => s + x.price, 0);
-      const disc = bag.length >= 3 ? sub * 0.15 : 0;
-      const tot = sub - disc;
-
-      const rem = Math.max(0, 3 - bag.length);
-      document.getElementById('packPromoBox').innerHTML = rem === 0
-        ? '<strong>¡Trío completado!</strong> Tienes un <strong>15% de descuento</strong> aplicado en todo tu pedido.'
-        : `Añade <strong>${rem} pieza${rem > 1 ? 's' : ''} más</strong> desde las hornacinas para activar el <strong>15% de descuento por Trío</strong>.`;
-
-      document.getElementById('bagSub').textContent = fmt(sub);
-      document.getElementById('bagDisc').textContent = disc > 0 ? `-${fmt(disc)}` : '0,00 €';
-      document.getElementById('bagSum').textContent = fmt(tot);
-
-      document.getElementById('bagList').innerHTML = bag.map((b, i) => `
-        <div style="display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line);">
-          <img src="${b.img}" alt="${b.name}" style="width:48px; height:48px; object-fit:contain; mix-blend-mode:multiply;">
-          <div style="flex:1;">
-            <strong class="serif" style="font-size:1.05rem;">${b.name}</strong>
-            <div style="font-size:0.74rem; color:var(--taupe);">${b.details}</div>
-            <div class="mono" style="font-size:0.78rem; font-weight:600; margin-top:2px;">${fmt(b.price)}</div>
-          </div>
-          <button type="button" class="btn-niche-flip" onclick="removeBagIdx(${i})">✕</button>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('openBagBtn').addEventListener('click', () => {
-      document.getElementById('bagDrawer').showModal();
-    });
-
-    document.getElementById('checkoutBtn').addEventListener('click', () => {
-      const mode = document.getElementById('deliverySelect').selectedOptions[0].text;
-      alert(`¡Simulación completada!\n\nPiezas en el pedido: ${bag.length}\nEntrega: ${mode}\nTotal: ${document.getElementById('bagSum').textContent}`);
-    });
-
-    // Top-layer dialog management per `light-dismiss-a-dialog` and `animate-to-from-top-layer`
-    let supportsDisplayTransition;
-    function canTransitionDisplay() {
-      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
-      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
-        return false;
-      }
-      const probe = document.createElement('div');
-      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
-      document.body.appendChild(probe);
-      getComputedStyle(probe).display;
-      probe.style.display = 'none';
-      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
-      probe.remove();
-      return supportsDisplayTransition;
-    }
-
-    function supportsTopLayerExit() {
-      return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
-    }
-
-    async function closeTopLayer(element) {
-      if (!supportsTopLayerExit()) {
-        element.setAttribute('data-closing', '');
-        const animations = element.getAnimations({ subtree: true });
-        if (animations.length > 0) {
-          await Promise.race([
-            Promise.allSettled(animations.map((a) => a.finished)),
-            new Promise((r) => setTimeout(r, 2000)),
-          ]);
-        }
-        if (!element.hasAttribute('data-closing')) return;
-        element.removeAttribute('data-closing');
-      }
-      element.close();
-    }
-
-    document.querySelectorAll('dialog').forEach((dialog) => {
-      dialog.addEventListener('cancel', (event) => {
-        event.preventDefault();
-        closeTopLayer(dialog);
-      });
-
-      if (!('closedBy' in HTMLDialogElement.prototype)) {
-        dialog.addEventListener('click', (event) => {
-          if (event.target !== dialog) return;
-          const rect = dialog.getBoundingClientRect();
-          const isDialogContent = (
-            rect.top <= event.clientY &&
-            event.clientY <= rect.top + rect.height &&
-            rect.left <= event.clientX &&
-            event.clientX <= rect.left + rect.width
-          );
-          if (isDialogContent) return;
-          closeTopLayer(dialog);
-        });
+        showToast(`"${found.name}" cargado en el torno de personalización`);
       }
     });
+  });
 
-    document.querySelectorAll('[data-close-dlg]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const d = document.getElementById(btn.dataset.closeDlg);
-        if (d) closeTopLayer(d);
-      });
+  grid.querySelectorAll('[data-flip-card]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.flipCard;
+      const img = document.getElementById(`niche-img-${id}`);
+      const tmp = img.dataset.default;
+      img.dataset.default = img.dataset.hover;
+      img.dataset.hover = tmp;
+      img.src = img.dataset.default;
     });
+  });
+}
 
+document.getElementById('loadMoreBtn').addEventListener('click', () => {
+  visibleLimit += 36;
+  renderNiches();
+});
 
-    // Live Palette Switcher
-    function applyPalette(themeName) {
-      if (themeName === 'sand') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
+document.getElementById('gallerySearch').addEventListener('input', (e) => {
+  searchQuery = e.target.value.trim();
+  visibleLimit = 36;
+  renderNiches();
+});
+
+document.getElementById('flipAllBtn').addEventListener('click', (e) => {
+  globalBackView = !globalBackView;
+  e.currentTarget.classList.toggle('active', globalBackView);
+  e.currentTarget.textContent = globalBackView
+    ? '↻ VOLVER A VISTA FRONTAL'
+    : '↻ VER TODAS DE ESPALDAS (EL CULO)';
+  currentAngleIdx = globalBackView ? 2 : 0;
+  renderTorno();
+  renderNiches();
+});
+
+window.removeBagIdx = function(idx) {
+  bag.splice(idx, 1);
+  updateBagUI();
+};
+
+function updateBagUI() {
+  document.getElementById('bagCount').textContent = `(${bag.length})`;
+  const sub = bag.reduce((s, x) => s + x.price, 0);
+  const disc = bag.length >= 3 ? sub * 0.15 : 0;
+  const tot = sub - disc;
+
+  const rem = Math.max(0, 3 - bag.length);
+  document.getElementById('packPromoBox').innerHTML = rem === 0
+    ? '<strong>¡Trío completado!</strong> Tienes un <strong>15% de descuento</strong> aplicado en todo tu pedido.'
+    : `Añade <strong>${rem} pieza${rem > 1 ? 's' : ''} más</strong> desde las hornacinas para activar el <strong>15% de descuento por Trío</strong>.`;
+
+  document.getElementById('bagSub').textContent = fmt(sub);
+  document.getElementById('bagDisc').textContent = disc > 0 ? `-${fmt(disc)}` : '0,00 €';
+  document.getElementById('bagSum').textContent = fmt(tot);
+
+  document.getElementById('bagList').innerHTML = bag.map((b, i) => `
+    <div style="display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line);">
+      <img src="${b.img}" alt="${b.name}" style="width:48px; height:48px; object-fit:contain; mix-blend-mode:multiply;">
+      <div style="flex:1;">
+        <strong class="serif" style="font-size:1.05rem;">${b.name}</strong>
+        <div style="font-size:0.74rem; color:var(--taupe);">${b.details}</div>
+        <div class="mono" style="font-size:0.78rem; font-weight:600; margin-top:2px;">${fmt(b.price)}</div>
+      </div>
+      <button type="button" class="btn-niche-flip" onclick="removeBagIdx(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+document.getElementById('openBagBtn').addEventListener('click', () => {
+  document.getElementById('bagDrawer').showModal();
+});
+
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  const mode = document.getElementById('deliverySelect').selectedOptions[0].text;
+  alert(`¡Simulación completada!\n\nPiezas en el pedido: ${bag.length}\nEntrega: ${mode}\nTotal: ${document.getElementById('bagSum').textContent}`);
+});
+
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+}
+
+async function closeTopLayer(element) {
+  if (!supportsTopLayerExit()) {
+    element.setAttribute('data-closing', '');
+    const animations = element.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 2000)),
+      ]);
     }
+    if (!element.hasAttribute('data-closing')) return;
+    element.removeAttribute('data-closing');
+  }
+  element.close();
+}
 
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.setTheme));
+document.querySelectorAll('dialog').forEach((dialog) => {
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeTopLayer(dialog);
+  });
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const isDialogContent = (
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width
+      );
+      if (isDialogContent) return;
+      closeTopLayer(dialog);
     });
+  }
+});
 
-    renderTorno();
-    renderNiches();
-    updateBagUI();
+document.querySelectorAll('[data-close-dlg]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const d = document.getElementById(btn.dataset.closeDlg);
+    if (d) closeTopLayer(d);
+  });
+});
+
+async function initCatalog() {
+  renderCategoryTabs();
+  renderTorno();
+  renderNiches();
+  updateBagUI();
+  try {
+    const res = await fetch('./catalog.json');
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        ITEMS = data;
+        const iconic = ITEMS.find(x => normStr(x.name).includes('abuelo') && normStr(x.name).includes('pipa'))
+          || ITEMS.find(x => x.angles && x.angles[0] !== x.angles[2])
+          || ITEMS[0];
+        currentItem = iconic;
+        renderCategoryTabs();
+        renderTorno();
+        renderNiches();
+      }
+    }
+  } catch (e) {
+    console.warn('Using fallback sample catalog:', e);
+  }
+}
+
+initCatalog();
+
   </script>
 </body>
 </html>
